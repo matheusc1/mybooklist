@@ -1,10 +1,11 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { updateReadingSpeed } from '#/http/users'
+import { deleteUser, updateReadingSpeed } from '#/http/users'
 import { renderHookWithProviders, waitFor } from '#/test/test-utils'
-import { useUpdateReadingSpeed } from './use-user'
+import { useDeleteUser, useUpdateReadingSpeed } from './use-user'
 
 vi.mock('#/http/users', () => ({
 	updateReadingSpeed: vi.fn(),
+	deleteUser: vi.fn(),
 }))
 
 describe('useUpdateReadingSpeed', () => {
@@ -23,5 +24,30 @@ describe('useUpdateReadingSpeed', () => {
 
 		await waitFor(() => expect(result.current.isSuccess).toBe(true))
 		expect(updateReadingSpeed).toHaveBeenCalledWith(input, expect.anything())
+	})
+})
+
+describe('useDeleteUser', () => {
+	beforeEach(() => {
+		vi.clearAllMocks()
+	})
+
+	it('calls the delete request and succeeds', async () => {
+		vi.mocked(deleteUser).mockResolvedValue(undefined as never)
+		const { result } = renderHookWithProviders(() => useDeleteUser())
+
+		result.current.mutate()
+
+		await waitFor(() => expect(result.current.isSuccess).toBe(true))
+		expect(deleteUser).toHaveBeenCalledTimes(1)
+	})
+
+	it('exposes the error when the deletion fails', async () => {
+		vi.mocked(deleteUser).mockRejectedValue(new Error('delete failed'))
+		const { result } = renderHookWithProviders(() => useDeleteUser())
+
+		result.current.mutate()
+
+		await waitFor(() => expect(result.current.isError).toBe(true))
 	})
 })
