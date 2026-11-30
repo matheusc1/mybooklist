@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { updateReadingSpeed } from '#/http/users'
+import { deleteUser, updateReadingSpeed } from '#/http/users'
 import { authQueryKey } from '#/utils/query-keys'
 
 export function useUpdateReadingSpeed() {
@@ -11,4 +11,8 @@ export function useUpdateReadingSpeed() {
 			queryClient.setQueryData(authQueryKey, user)
 		},
 	})
+}
+
+export function useDeleteUser() {
+	return useMutation({ mutationFn: deleteUser })
 }
