@@ -17,6 +17,7 @@ import { Route as TermsRouteImport } from './routes/terms'
 import { Route as AuthenticatedActivityRouteImport } from './routes/_authenticated/activity'
 import { Route as AuthenticatedBooksRouteImport } from './routes/_authenticated/books'
 import { Route as AuthenticatedHomeRouteImport } from './routes/_authenticated/home'
+import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated/profile'
 import { Route as AuthenticatedReadingSpeedRouteImport } from './routes/_authenticated/reading-speed'
 import { Route as AuthenticatedBooksBookIdRouteImport } from './routes/_authenticated/books_.$bookId'
 import { Route as AuthenticatedYearlyYearRouteImport } from './routes/_authenticated/yearly.$year'
@@ -60,6 +61,11 @@ const AuthenticatedHomeRoute = AuthenticatedHomeRouteImport.update({
   path: '/home',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
+const AuthenticatedProfileRoute = AuthenticatedProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
 const AuthenticatedReadingSpeedRoute =
   AuthenticatedReadingSpeedRouteImport.update({
     id: '/reading-speed',
@@ -86,6 +92,7 @@ export interface FileRoutesByFullPath {
   '/activity': typeof AuthenticatedActivityRoute
   '/books': typeof AuthenticatedBooksRoute
   '/home': typeof AuthenticatedHomeRoute
+  '/profile': typeof AuthenticatedProfileRoute
   '/reading-speed': typeof AuthenticatedReadingSpeedRoute
   '/books/$bookId': typeof AuthenticatedBooksBookIdRoute
   '/yearly/$year': typeof AuthenticatedYearlyYearRoute
@@ -98,6 +105,7 @@ export interface FileRoutesByTo {
   '/activity': typeof AuthenticatedActivityRoute
   '/books': typeof AuthenticatedBooksRoute
   '/home': typeof AuthenticatedHomeRoute
+  '/profile': typeof AuthenticatedProfileRoute
   '/reading-speed': typeof AuthenticatedReadingSpeedRoute
   '/books/$bookId': typeof AuthenticatedBooksBookIdRoute
   '/yearly/$year': typeof AuthenticatedYearlyYearRoute
@@ -112,6 +120,7 @@ export interface FileRoutesById {
   '/_authenticated/activity': typeof AuthenticatedActivityRoute
   '/_authenticated/books': typeof AuthenticatedBooksRoute
   '/_authenticated/home': typeof AuthenticatedHomeRoute
+  '/_authenticated/profile': typeof AuthenticatedProfileRoute
   '/_authenticated/reading-speed': typeof AuthenticatedReadingSpeedRoute
   '/_authenticated/books_/$bookId': typeof AuthenticatedBooksBookIdRoute
   '/_authenticated/yearly/$year': typeof AuthenticatedYearlyYearRoute
@@ -126,6 +135,7 @@ export interface FileRouteTypes {
     | '/activity'
     | '/books'
     | '/home'
+    | '/profile'
     | '/reading-speed'
     | '/books/$bookId'
     | '/yearly/$year'
@@ -138,6 +148,7 @@ export interface FileRouteTypes {
     | '/activity'
     | '/books'
     | '/home'
+    | '/profile'
     | '/reading-speed'
     | '/books/$bookId'
     | '/yearly/$year'
@@ -151,6 +162,7 @@ export interface FileRouteTypes {
     | '/_authenticated/activity'
     | '/_authenticated/books'
     | '/_authenticated/home'
+    | '/_authenticated/profile'
     | '/_authenticated/reading-speed'
     | '/_authenticated/books_/$bookId'
     | '/_authenticated/yearly/$year'
@@ -222,6 +234,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedHomeRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
+    '/_authenticated/profile': {
+      id: '/_authenticated/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof AuthenticatedProfileRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
     '/_authenticated/reading-speed': {
       id: '/_authenticated/reading-speed'
       path: '/reading-speed'
@@ -250,6 +269,7 @@ interface AuthenticatedRouteChildren {
   AuthenticatedActivityRoute: typeof AuthenticatedActivityRoute
   AuthenticatedBooksRoute: typeof AuthenticatedBooksRoute
   AuthenticatedHomeRoute: typeof AuthenticatedHomeRoute
+  AuthenticatedProfileRoute: typeof AuthenticatedProfileRoute
   AuthenticatedReadingSpeedRoute: typeof AuthenticatedReadingSpeedRoute
   AuthenticatedBooksBookIdRoute: typeof AuthenticatedBooksBookIdRoute
   AuthenticatedYearlyYearRoute: typeof AuthenticatedYearlyYearRoute
@@ -259,6 +279,7 @@ const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedActivityRoute: AuthenticatedActivityRoute,
   AuthenticatedBooksRoute: AuthenticatedBooksRoute,
   AuthenticatedHomeRoute: AuthenticatedHomeRoute,
+  AuthenticatedProfileRoute: AuthenticatedProfileRoute,
   AuthenticatedReadingSpeedRoute: AuthenticatedReadingSpeedRoute,
   AuthenticatedBooksBookIdRoute: AuthenticatedBooksBookIdRoute,
   AuthenticatedYearlyYearRoute: AuthenticatedYearlyYearRoute,
