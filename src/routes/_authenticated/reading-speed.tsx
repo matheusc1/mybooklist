@@ -12,6 +12,7 @@ import { Button } from '#/components/ui/button'
 import { Logo } from '#/components/ui/logo'
 import { type Passage, readingPassages } from '#/data/passages'
 import { useUpdateReadingSpeed } from '#/hooks/use-user'
+import { formatPace } from '#/utils/format-pace'
 
 export const Route = createFileRoute('/_authenticated/reading-speed')({
 	head: () => ({
@@ -49,12 +50,6 @@ function getRandomPassage(lastPassageId?: string) {
 
 	if (availablePassages.length === 0) return readingPassages[0]
 	return availablePassages[Math.floor(Math.random() * availablePassages.length)]
-}
-
-function formatPace(seconds: number) {
-	const m = Math.floor(seconds / 60)
-	const s = seconds % 60
-	return s === 0 ? `${m} min` : `${m} min ${s} sec`
 }
 
 function markReadingSpeedPrompted() {
