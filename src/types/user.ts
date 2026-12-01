@@ -4,6 +4,7 @@ export interface User {
 	name: string
 	avatarUrl: string | null
 	readingSpeed: number | null
+	createdAt: string
 }
 
 export type UserUI = Pick<User, 'email' | 'name' | 'avatarUrl'>
