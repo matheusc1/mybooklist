@@ -1,4 +1,6 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
+import { useState } from 'react'
+import { DeleteAccountModal } from '#/components/modals/delete-account-modal'
 import { Button, button } from '#/components/ui/button'
 import { useMe } from '#/hooks/use-auth'
 
@@ -32,6 +34,7 @@ function PaceValue({ seconds }: { seconds: number }) {
 
 function Profile() {
 	const { data: user } = useMe()
+	const [deleteOpen, setDeleteOpen] = useState(false)
 
 	if (!user) return null
 
@@ -147,12 +150,14 @@ function Profile() {
 					<Button
 						variant="ghost"
 						className="shrink-0 hover:text-danger hover:bg-danger/10 hover:border-danger/35"
-						// onClick={() => setDeleteOpen(true)}
+						onClick={() => setDeleteOpen(true)}
 					>
 						Delete account
 					</Button>
 				</section>
 			</div>
+
+			<DeleteAccountModal open={deleteOpen} onOpenChange={setDeleteOpen} />
 		</main>
 	)
 }
