@@ -5,6 +5,7 @@ import {
 	LucideGauge,
 	LucideLogOut,
 	LucideTarget,
+	LucideUser,
 } from 'lucide-react'
 import { useGoalModalStore } from '#/stores/goal-store'
 import type { GoalProgress } from '#/types/goal'
@@ -57,6 +58,18 @@ function DropdownMenuActions({
 
 	return (
 		<div className="p-1.5">
+			<DropdownMenu.Item asChild>
+				<Link
+					to="/profile"
+					className={`${itemClassName} hover:bg-surface2 hover:text-text data-highlighted:bg-surface2 data-highlighted:text-text`}
+				>
+					<div className={`${iconClassName} bg-accent/10 border-accent/15`}>
+						<LucideUser aria-hidden="true" className="size-4 text-accent" />
+					</div>
+					View profile
+				</Link>
+			</DropdownMenu.Item>
+
 			<DropdownMenu.Item asChild>
 				<Link
 					to="/yearly/$year"

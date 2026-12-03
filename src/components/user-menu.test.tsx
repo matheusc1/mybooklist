@@ -60,6 +60,18 @@ describe('UserMenu', () => {
 		).toHaveAttribute('href', '/yearly/2026')
 	})
 
+	it('links to the profile page', async () => {
+		const user = userEvent.setup()
+		renderWithRouter(<UserMenu />)
+
+		await user.click(screen.getByRole('button', { name: 'Open user menu' }))
+
+		expect(screen.getByText('View profile').closest('a')).toHaveAttribute(
+			'href',
+			'/profile',
+		)
+	})
+
 	it('calls logout from the sign-out action', async () => {
 		const user = userEvent.setup()
 		renderWithRouter(<UserMenu />)
