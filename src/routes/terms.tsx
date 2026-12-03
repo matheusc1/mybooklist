@@ -107,7 +107,7 @@ function TermsOfService() {
 							Terms of Service
 						</h1>
 						<p className="font-mono text-muted text-sm">
-							Last update: May 2026
+							Last update: December 2026
 						</p>
 					</div>
 
@@ -245,8 +245,8 @@ function TermsOfService() {
 									providing the service to you.
 								</p>
 								<p>
-									You may request deletion of your account and all associated
-									data at any time.
+									You may delete your account and all associated data at any
+									time from the Profile page.
 								</p>
 							</div>
 						</section>
@@ -260,9 +260,10 @@ function TermsOfService() {
 							</h2>
 							<div className="space-y-3 text-sm/[1.8] text-text/70">
 								<p>
-									You may stop using MyBookList at any time. You may also
-									request full account deletion, which will permanently remove
-									all your data from our systems.
+									You may stop using MyBookList at any time. You may also delete
+									your account yourself from the Profile page, which permanently
+									removes all your data from our systems. If you cannot sign in,
+									you can ask us to do it by email.
 								</p>
 								<p>
 									We reserve the right to suspend or terminate accounts that

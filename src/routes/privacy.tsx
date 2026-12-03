@@ -107,15 +107,15 @@ function PrivacyPolicy() {
 							Privacy Policy
 						</h1>
 						<p className="font-mono text-muted text-sm">
-							Last update: May 2026
+							Last update: December 2026
 						</p>
 					</div>
 
 					<div className="bg-surface border border-border border-l-3 border-l-accent2 rounded-xl p-5 text-sm/[1.7] text-text/75 mb-12">
 						Your privacy matters. MyBookList is a personal portfolio project —
 						we collect only what is strictly necessary to provide the service,
-						we never sell your data, and you can request full deletion of your
-						account at any time.
+						we never sell your data, and you can delete your account at any
+						time.
 					</div>
 
 					<div className="space-y-12">
@@ -334,7 +334,8 @@ function PrivacyPolicy() {
 								</p>
 								<p>
 									You can revoke MyBookList's access at any time through your
-									Google or GitHub account settings.
+									Google or GitHub account settings. Deleting your MyBookList
+									account does not revoke it automatically.
 								</p>
 							</div>
 						</section>
@@ -376,10 +377,7 @@ function PrivacyPolicy() {
 												aria-hidden="true"
 												className="h-px w-1.5 bg-accent2"
 											/>
-											<p>
-												Request complete deletion of your account and all
-												associated data
-											</p>
+											<p>Delete your account and all associated data</p>
 										</div>
 									</li>
 									<li>
@@ -396,7 +394,13 @@ function PrivacyPolicy() {
 								</ul>
 
 								<p>
-									To request account deletion, contact us at{' '}
+									You can delete your account yourself from the Profile page:
+									open the user menu, choose "View profile" and then "Delete
+									account". Deletion is immediate and permanent.
+								</p>
+								<p>
+									If you cannot sign in, you can ask us to delete your account
+									by emailing{' '}
 									<a
 										href="mailto:cardoso.matheusbs@gmail.com"
 										className="text-text hover:text-accent2 transition-colors"
@@ -404,8 +408,9 @@ function PrivacyPolicy() {
 										<strong className="font-medium underline underline-offset-2">
 											cardoso.matheusbs@gmail.com
 										</strong>
-									</a>
-									and we will process your request within 7 days.
+									</a>{' '}
+									from the address linked to the account. We will process your
+									request within 7 days.
 								</p>
 							</div>
 						</section>
@@ -419,13 +424,16 @@ function PrivacyPolicy() {
 							</h2>
 							<div className="space-y-3 text-sm/[1.8] text-text/70">
 								<p>
-									We retain your data for as long as your account is active. If
-									you request account deletion, all your personal data and
-									reading records will be permanently removed from our systems.
+									We retain your data for as long as your account is active.
+									When your account is deleted, either by you or at your request
+									by email, all your personal data and reading records are
+									permanently removed from our database.
 								</p>
 								<p>
-									We do not keep backups of deleted accounts beyond a 7-day
-									window after deletion, after which the data is irrecoverable.
+									Our database host keeps a short-lived internal change history
+									that expires automatically, within a few hours to a day
+									depending on the plan. We do not use it to restore deleted
+									accounts, and we keep no other backups of your data.
 								</p>
 							</div>
 						</section>
