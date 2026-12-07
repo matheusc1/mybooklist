@@ -21,11 +21,12 @@ Este repositório contém só o front-end. A API (NestJS) fica em um repositóri
 ## Funcionalidades
 
 - **Login com Google ou GitHub.** Sem senha. A sessão é um cookie httpOnly emitido pela API.
-- **Teste de velocidade de leitura.** No primeiro login o usuário lê dois trechos curtos e o app calibra a estimativa de tempo de leitura. O teste pode ser pulado e refeito depois pelo menu do usuário.
+- **Teste de velocidade de leitura.** No primeiro login o usuário lê dois trechos curtos e o app calibra a estimativa de tempo de leitura. O teste pode ser pulado e refeito depois pelo menu do usuário ou pela página de perfil.
 - **Biblioteca.** Cadastro, edição e exclusão de livros, com capa, avaliação, datas e status (lendo, concluído, pausado, abandonado, quero ler). Busca por título ou autor e filtro por status.
 - **Sessões de leitura.** Registro por intervalo de páginas, com edição e exclusão. O tempo não é informado manualmente: ele é calculado a partir da velocidade de leitura medida no teste. Uma sessão que chega à última página conclui o livro.
 - **Dashboard.** Livro atual, livros concluídos, estatísticas e gráfico da semana, e a meta anual de leitura.
 - **Atividade.** Calendário mensal com os dias de leitura e o detalhe das sessões de cada dia.
+- **Perfil e exclusão de conta.** Página com os dados da conta e o ritmo de leitura, e a opção de excluir a conta de forma definitiva, confirmando com a palavra `DELETE`. Livros, sessões e metas são apagados junto.
 
 ## Stack
 
@@ -108,6 +109,7 @@ Fluxos cobertos:
 - Ciclo completo de um livro: cadastro, sessão até a última página e reflexo em Meus Livros, dashboard e atividade
 - Criação, edição e exclusão de sessões
 - Metas e estado vazio do dashboard
+- Perfil e exclusão de conta (dados removidos e sessão encerrada)
 - Expiração de sessão e links de login
 - Persistência de capa, avaliação e datas do livro
 - Landing page, metadados de SEO e páginas de erro
@@ -148,6 +150,7 @@ tests/           # specs E2E do Playwright
 - **Autenticação no servidor e no cliente.** A checagem de sessão roda no `beforeLoad` das rotas, então no primeiro carregamento ela acontece durante o SSR. O usuário vem de uma query compartilhada (`resolveCurrentUser`) e as rotas públicas suprimem o toast de erro para que um 401 esperado não apareça para visitantes.
 - **Onboarding com escape.** Quem não tem velocidade de leitura é levado ao teste, mas pode sair dele. A escolha de pular vale pela sessão do navegador (`sessionStorage`), então o app não prende o usuário e volta a perguntar em uma nova sessão.
 - **Dados da API como fonte de verdade.** Status do livro, progresso e estatísticas vêm calculados pela API. O front-end invalida as queries afetadas depois de cada mutação, e os testes E2E verificam o resultado visível em outra página.
+- **Exclusão de conta com recarregamento completo.** Depois de apagar a conta, o app carrega a landing do zero em vez de navegar dentro do SPA. Assim o cache do TanStack Query e os stores do Zustand começam limpos, e o cookie de sessão já foi removido pela API.
 
 ## Projetos relacionados
 
