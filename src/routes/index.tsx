@@ -67,7 +67,7 @@ const features = [
 	{
 		icon: LucideLibrary,
 		title: 'Your complete library',
-		desc: 'Organize every book by status — reading, finished, paused, want to read. Your whole collection, always one click away.',
+		desc: 'Organize every book by status, with covers, ratings and notes. Reading, finished, paused, dropped or on your wishlist, all one click away.',
 		tag: 'My Books',
 	},
 	{
@@ -79,25 +79,25 @@ const features = [
 	{
 		icon: LucideChartLine,
 		title: 'Weekly statistics',
-		desc: 'Charts, streaks, and reading time estimates personalized to your actual pace — not a generic average.',
+		desc: 'Charts, streaks and reading time estimates based on your actual pace, not a generic average.',
 		tag: 'Dashboard',
 	},
 	{
 		icon: LucideTarget,
-		title: 'Reading goals',
-		desc: 'Set a yearly book goal and track your progress. See how many books you need per month to stay on track.',
-		tag: 'Goals',
+		title: 'Goals and yearly overview',
+		desc: 'Set a yearly book goal, then look back at the whole year: books finished by month, pages read and time spent reading.',
+		tag: 'Yearly',
 	},
 	{
 		icon: LucideLock,
-		title: 'OAuth sign in',
-		desc: 'No passwords to remember. Sign in securely with Google or GitHub. Your data is private and always yours.',
-		tag: 'Security',
+		title: 'Private by design',
+		desc: 'No passwords to remember. Sign in with Google or GitHub, keep your data to yourself and delete your account whenever you want.',
+		tag: 'Privacy',
 	},
 	{
 		icon: LucideCompass,
 		title: 'Personal pace calibration',
-		desc: "Take a short reading test and we'll calibrate your reading speed — so every time estimate actually reflects you.",
+		desc: "Take a short reading test and we'll calibrate your reading speed, so every time estimate reflects you.",
 		tag: 'Reading Speed',
 	},
 ]
@@ -197,7 +197,7 @@ function HeroSection({ isAuthenticated }: { isAuthenticated: boolean }) {
 					className="deco-title text-white/2 static"
 					style={{ fontSize: 'clamp(70px, 11vw, 150px)', marginLeft: '8%' }}
 				>
-					Dom Quixote
+					Don Quixote
 				</div>
 			</div>
 
