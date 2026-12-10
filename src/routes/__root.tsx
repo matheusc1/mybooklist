@@ -10,6 +10,7 @@ import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
 import { useEffect } from 'react'
 import { Toaster } from 'sonner'
 import { SITE_URL } from '#/constants/site-url'
+import { getLocale } from '#/paraglide/runtime'
 import TanStackQueryDevtools from '../integrations/tanstack-query/devtools'
 import appCss from '../styles.css?url'
 
@@ -66,7 +67,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
 	}, [router])
 
 	return (
-		<html lang="en">
+		<html lang={getLocale()}>
 			<head>
 				<HeadContent />
 			</head>

@@ -20,7 +20,8 @@
     "lint": "biome lint",
     "check": "biome check",
     "test:e2e": "playwright test --workers=1 --project=chromium",
-    "test:e2e:ui": "playwright test --ui"
+    "test:e2e:ui": "playwright test --ui",
+    "check:i18n": "inlang check --project ./project.inlang"
   },
   "dependencies": {
     "@base-ui/react": "^1.6.0",
@@ -68,6 +69,8 @@
     "jsdom": "28.1.0",
     "typescript": "6.0.3",
     "vite": "^8.0.16",
-    "vitest": "^5.0.5"
+    "vitest": "^5.0.5",
+    "@inlang/paraglide-js": "^3.5.1",
+    "@inlang/cli": "^3.8.0"
   }
 }
