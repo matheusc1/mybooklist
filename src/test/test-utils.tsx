@@ -11,9 +11,9 @@ import {
 	renderHook,
 } from '@testing-library/react'
 import type { ReactElement } from 'react'
+import { ErrorComponent } from '#/error'
 import { routeTree } from '#/routeTree.gen'
 import { authQueryKey } from '#/utils/query-keys'
-import { ErrorComponent } from '#/error'
 
 export function createTestQueryClient() {
 	return new QueryClient({
