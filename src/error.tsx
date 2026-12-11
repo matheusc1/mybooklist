@@ -55,7 +55,7 @@ export function ErrorComponent({ error, reset }: ErrorComponentProps) {
 						again, or head back to a page that works.
 					</p>
 
-					<div className="flex gap-3 flex-wrap justify-center">
+					<div className="flex flex-col sm:flex-row gap-3 justify-center w-full">
 						<Button
 							variant="primary"
 							size="lg"
