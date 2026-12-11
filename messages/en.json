@@ -1,4 +1,8 @@
 {
   "$schema": "https://inlang.com/schema/inlang-message-format",
-  "example_message": "Hello world {username}"
+  "error_eyebrow": "Something went wrong",
+  "error_title": "This page hit a snag.",
+  "error_description": "An unexpected error occurred while loading this page. You can try again, or head back to a page that works.",
+  "error_try_again": "Try again",
+  "error_back_home": "Back to Home"
 }

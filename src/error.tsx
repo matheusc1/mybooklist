@@ -2,6 +2,7 @@ import { useQueryErrorResetBoundary } from '@tanstack/react-query'
 import { Link } from '@tanstack/react-router'
 import { useState } from 'react'
 import { Button, button } from '@/components/ui/button'
+import { m } from './paraglide/messages'
 
 interface ErrorComponentProps {
 	error: unknown
@@ -43,16 +44,15 @@ export function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 				<div className="relative z-10 flex flex-col items-center text-center max-w-md animate-fade-up">
 					<div className="text-xs uppercase tracking-[0.14em] text-danger font-mono mb-4 opacity-85">
-						Something went wrong
+						{m.error_eyebrow()}
 					</div>
 
 					<h1 className="font-serif text-3xl md:text-4xl font-bold tracking-tight leading-tight mb-3">
-						This page hit a snag.
+						{m.error_title()}
 					</h1>
 
 					<p className="text-sm text-muted leading-relaxed max-w-sm mb-8">
-						An unexpected error occurred while loading this page. You can try
-						again, or head back to a page that works.
+						{m.error_description()}
 					</p>
 
 					<div className="flex flex-col sm:flex-row gap-3 justify-center w-full">
@@ -64,13 +64,13 @@ export function ErrorComponent({ error, reset }: ErrorComponentProps) {
 								reset?.()
 							}}
 						>
-							Try again
+							{m.error_try_again()}
 						</Button>
 						<Link
 							to="/home"
 							className={button({ variant: 'ghost', size: 'lg' })}
 						>
-							Back to Home
+							{m.error_back_home()}
 						</Link>
 					</div>
 

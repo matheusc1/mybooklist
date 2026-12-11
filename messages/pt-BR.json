@@ -1,4 +1,8 @@
 {
   "$schema": "https://inlang.com/schema/inlang-message-format",
-  "example_message": "Olá, {username}"
+  "error_eyebrow": "Algo deu errado",
+  "error_title": "Esta página encontrou um problema.",
+  "error_description": "Ocorreu um erro inesperado ao carregar esta página. Você pode tentar de novo ou voltar para uma página que funcione.",
+  "error_try_again": "Tentar novamente",
+  "error_back_home": "Voltar para o início"
 }
