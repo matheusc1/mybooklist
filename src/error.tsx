@@ -70,7 +70,7 @@ export function ErrorComponent({ error, reset }: ErrorComponentProps) {
 							to="/home"
 							className={button({ variant: 'ghost', size: 'lg' })}
 						>
-							{m.error_back_home()}
+							{m.common_back_home()}
 						</Link>
 					</div>
 

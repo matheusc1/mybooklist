@@ -2,14 +2,15 @@ import { Link } from '@tanstack/react-router'
 import { LucideArrowLeft } from 'lucide-react'
 import { button } from '#/components/ui/button'
 import { Logo } from '#/components/ui/logo'
-
-const links = [
-	{ label: 'Home', to: '/home' },
-	{ label: 'My Books', to: '/books' },
-	{ label: 'Activity', to: '/activity' },
-]
+import { m } from './paraglide/messages'
 
 export function NotFound() {
+	const links = [
+		{ label: m.nav_home(), to: '/home' },
+		{ label: m.nav_books(), to: '/books' },
+		{ label: m.nav_activity(), to: '/activity' },
+	]
+
 	return (
 		<div className="h-dvh overflow-hidden flex flex-col">
 			<header className="flex h-17 px-5 sm:px-10">
@@ -31,30 +32,29 @@ export function NotFound() {
 
 				<div className="flex flex-col items-center text-center">
 					<span className="font-mono uppercase text-accent text-xs tracking-[0.14em] mb-4">
-						Error 404
+						{m.not_found_eyebrow()}
 					</span>
 					<h1 className="font-serif font-bold tracking-tight text-2xl/loose lg:text-4xl/loose mb-3">
-						This page doesn't exist — yet.
+						{m.not_found_title()}
 					</h1>
 					<p className="text-sm/[1.7] text-muted max-w-85 mb-9">
-						Looks like you wandered off the map. The page you're looking for was
-						never written, or maybe it was moved to a different shelf.
+						{m.not_found_description()}
 					</p>
 
-					<div className="flex gap-3 items-center">
+					<div className="flex flex-col sm:flex-row gap-3 justify-center w-full">
 						<Link
 							to="/home"
 							className={button({ variant: 'primary', size: 'lg' })}
 						>
 							<LucideArrowLeft className="size-4" />
-							Back to Home
+							{m.common_back_home()}
 						</Link>
 
 						<Link
 							to="/books"
 							className={button({ variant: 'ghost', size: 'lg' })}
 						>
-							My Books
+							{m.nav_books()}
 						</Link>
 					</div>
 
@@ -64,10 +64,10 @@ export function NotFound() {
 					/>
 
 					<p className="font-mono text-muted uppercase text-xs tracking-widest mb-3">
-						Where would you like to go?
+						{m.not_found_where_to()}
 					</p>
 
-					<nav aria-label="Suggested pages">
+					<nav aria-label={m.not_found_nav_label()}>
 						<ul className="flex gap-2 flex-wrap justify-center">
 							{links.map(({ label, to }) => (
 								<li key={to}>

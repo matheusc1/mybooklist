@@ -4,5 +4,13 @@
   "error_title": "This page hit a snag.",
   "error_description": "An unexpected error occurred while loading this page. You can try again, or head back to a page that works.",
   "error_try_again": "Try again",
-  "error_back_home": "Back to Home"
+  "common_back_home": "Back to Home",
+  "nav_home": "Home",
+  "nav_books": "My Books",
+  "nav_activity": "Activity",
+  "not_found_eyebrow": "Error 404",
+  "not_found_title": "This page doesn't exist — yet.",
+  "not_found_description": "Looks like you wandered off the map. The page you're looking for was never written, or maybe it was moved to a different shelf.",
+  "not_found_where_to": "Where would you like to go?",
+  "not_found_nav_label": "Suggested pages"
 }

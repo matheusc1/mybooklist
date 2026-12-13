@@ -4,5 +4,13 @@
   "error_title": "Esta página encontrou um problema.",
   "error_description": "Ocorreu um erro inesperado ao carregar esta página. Você pode tentar de novo ou voltar para uma página que funcione.",
   "error_try_again": "Tentar novamente",
-  "error_back_home": "Voltar para o início"
+  "common_back_home": "Voltar para o início",
+  "nav_home": "Início",
+  "nav_books": "Biblioteca",
+  "nav_activity": "Atividade",
+  "not_found_eyebrow": "Erro 404",
+  "not_found_title": "Esta página não existe… ainda.",
+  "not_found_description": "Parece que você saiu do mapa. A página que você procura nunca foi escrita ou talvez tenha sido movida para outra estante.",
+  "not_found_where_to": "Para onde você quer ir?",
+  "not_found_nav_label": "Páginas sugeridas"
 }
