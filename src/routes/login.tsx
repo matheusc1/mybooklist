@@ -8,13 +8,14 @@ import { GitHubIcon } from '#/components/ui/github-icon'
 import { GoogleIcon } from '#/components/ui/google-icon'
 import { Logo } from '#/components/ui/logo'
 import { getGithubLoginUrl, getGoogleLoginUrl } from '#/http/auth'
+import { m } from '#/paraglide/messages'
 import { authQueryKey } from '#/utils/query-keys'
 import { resolveCurrentUser } from '#/utils/resolve-current-user'
 
 export const Route = createFileRoute('/login')({
 	head: () => ({
 		meta: [
-			{ title: 'Login | MyBookList' },
+			{ title: m.login_page_title() },
 			{ name: 'robots', content: 'noindex' },
 		],
 	}),
@@ -90,11 +91,11 @@ function Login() {
 						"
 					</p>
 					<p className="font-serif italic text-xl lg:text-2xl leading-[1.55] tracking-[-0.01em] text-text/85 mb-6">
-						A reader lives a{' '}
+						{m.quote_reader_before()}{' '}
 						<em className="font-normal not-italic text-accent">
-							thousand lives
+							{m.quote_reader_highlight()}
 						</em>{' '}
-						before he dies. The man who never reads lives only one.
+						{m.quote_reader_after()}
 					</p>
 					<footer className="flex items-center gap-3">
 						<div aria-hidden="true" className="w-6 h-px bg-accent/50" />
@@ -105,14 +106,14 @@ function Login() {
 				</blockquote>
 
 				<p className="text-xs text-muted font-mono uppercase tracking-[0.08em]">
-					Made with TanStack Start and NestJS ·{' '}
+					{m.login_made_with()} ·{' '}
 					<a
 						href="https://github.com/matheusc1/mybooklist"
 						target="_blank"
 						rel="noreferrer"
 						className="hover:text-accent hover:underline"
 					>
-						Source
+						{m.login_source()}
 					</a>
 				</p>
 			</aside>
@@ -120,15 +121,13 @@ function Login() {
 			<main className="flex flex-col justify-center p-[40px_20px] md:p-[60px_32px] lg:p-[60px_52px] relative bg-noise animate-fade-up [animation-delay:0.15s] stagger-fade-up">
 				<Logo className="md:hidden mb-12" />
 				<p className="font-mono text-xs uppercase tracking-[0.12em] text-accent mb-2.5">
-					Welcome back
+					{m.login_eyebrow()}
 				</p>
 				<h1 className="font-serif text-[32px]/[1.2] tracking-tight font-bold mb-2">
-					Sign In to <br />
+					{m.login_title_prefix()} <br />
 					MyBookList
 				</h1>
-				<p className="text-sm/[1.6] text-muted mb-10">
-					Track your reading, log sessions and reach your goals.
-				</p>
+				<p className="text-sm/[1.6] text-muted mb-10">{m.login_subtitle()}</p>
 
 				<div className="space-y-3">
 					<a
@@ -136,7 +135,9 @@ function Login() {
 						className="group w-full bg-surface py-3.5 px-5 flex items-center gap-3 rounded-xl border border-border cursor-pointer transition-all hover:bg-surface2 hover:border-[rgba(234,67,53,0.3)] hover:-translate-y-px hover:shadow-lg hover:shadow-black/30"
 					>
 						<GoogleIcon aria-hidden="true" />
-						<span className="text-sm font-medium">Continue with Google</span>
+						<span className="text-sm font-medium">
+							{m.login_continue_with({ provider: 'Google' })}
+						</span>
 						<span className="text-xs transition-transform text-muted ml-auto group-hover:translate-x-0.5 group-hover:text-text">
 							→
 						</span>
@@ -147,7 +148,9 @@ function Login() {
 						className="group w-full bg-surface py-3.5 gap-3 px-5 flex items-center rounded-xl border border-border cursor-pointer transition-all hover:bg-surface2 hover:border-[rgba(255,255,255,0.2)] hover:-translate-y-px hover:shadow-lg hover:shadow-black/30"
 					>
 						<GitHubIcon aria-hidden="true" />
-						<span className="text-sm font-medium">Continue with GitHub</span>
+						<span className="text-sm font-medium">
+							{m.login_continue_with({ provider: 'GitHub' })}
+						</span>
 						<span className="text-xs transition-transform text-muted ml-auto group-hover:translate-x-0.5 group-hover:text-text">
 							→
 						</span>
@@ -158,7 +161,7 @@ function Login() {
 					<div className="flex-1 h-px bg-border" />
 
 					<span className="text-xxs text-muted uppercase tracking-widest font-mono">
-						Secure sign in
+						{m.login_secure_divider()}
 					</span>
 
 					<div className="flex-1 h-px bg-border" />
@@ -169,22 +172,21 @@ function Login() {
 						🔒
 					</span>
 					<p className="text-xs/[1.6] text-muted">
-						MyBookList uses{' '}
-						<strong className="text-text/60 font-medium">OAuth 2.0</strong> — we
-						never store your password. Your reading data is private and belongs
-						only to you.
+						{m.login_security_before()}{' '}
+						<strong className="text-text/60 font-medium">OAuth 2.0</strong>{' '}
+						{m.login_security_after()}
 					</p>
 				</div>
 
 				<footer className="mt-9 text-xxs/[1.7] text-muted text-center">
 					<p>
-						By signing in you agree to our{' '}
+						{m.login_agree_before()}{' '}
 						<Link to="/terms" className="hover:underline hover:text-accent">
-							Terms of Service
+							{m.legal_terms()}
 						</Link>{' '}
-						and{' '}
+						{m.login_agree_and()}{' '}
 						<Link to="/privacy" className="hover:underline hover:text-accent2">
-							Privacy Policy
+							{m.legal_privacy()}
 						</Link>
 						.
 					</p>

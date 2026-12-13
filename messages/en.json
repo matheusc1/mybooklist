@@ -12,5 +12,22 @@
   "not_found_title": "This page doesn't exist — yet.",
   "not_found_description": "Looks like you wandered off the map. The page you're looking for was never written, or maybe it was moved to a different shelf.",
   "not_found_where_to": "Where would you like to go?",
-  "not_found_nav_label": "Suggested pages"
+  "not_found_nav_label": "Suggested pages",
+  "quote_reader_before": "A reader lives a",
+  "quote_reader_highlight": "thousand lives",
+  "quote_reader_after": "before he dies. The man who never reads lives only one.",
+  "login_page_title": "Login | MyBookList",
+  "login_made_with": "Made with TanStack Start and NestJS",
+  "login_source": "Source",
+  "login_eyebrow": "Welcome back",
+  "login_title_prefix": "Sign In to",
+  "login_subtitle": "Track your reading, log sessions and reach your goals.",
+  "login_continue_with": "Continue with {provider}",
+  "login_secure_divider": "Secure sign in",
+  "login_security_before": "MyBookList uses",
+  "login_security_after": "— we never store your password. Your reading data is private and belongs only to you.",
+  "login_agree_before": "By signing in you agree to our",
+  "login_agree_and": "and",
+  "legal_terms": "Terms of Service",
+  "legal_privacy": "Privacy Policy"
 }

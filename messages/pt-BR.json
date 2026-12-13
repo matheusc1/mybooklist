@@ -12,5 +12,22 @@
   "not_found_title": "Esta página não existe… ainda.",
   "not_found_description": "Parece que você saiu do mapa. A página que você procura nunca foi escrita ou talvez tenha sido movida para outra estante.",
   "not_found_where_to": "Para onde você quer ir?",
-  "not_found_nav_label": "Páginas sugeridas"
+  "not_found_nav_label": "Páginas sugeridas",
+  "quote_reader_before": "Um leitor vive",
+  "quote_reader_highlight": "mil vidas",
+  "quote_reader_after": "antes de morrer. O homem que nunca lê vive apenas uma.",
+  "login_page_title": "Entrar | MyBookList",
+  "login_made_with": "Feito com TanStack Start e NestJS",
+  "login_source": "Código-fonte",
+  "login_eyebrow": "Bem-vindo de volta",
+  "login_title_prefix": "Entrar no",
+  "login_subtitle": "Acompanhe suas leituras, registre sessões e alcance suas metas.",
+  "login_continue_with": "Continuar com {provider}",
+  "login_secure_divider": "Login seguro",
+  "login_security_before": "O MyBookList usa",
+  "login_security_after": "e nunca armazena sua senha. Seus dados de leitura são privados e pertencem só a você.",
+  "login_agree_before": "Ao entrar, você concorda com os",
+  "login_agree_and": "e a",
+  "legal_terms": "Termos de Serviço",
+  "legal_privacy": "Política de Privacidade"
 }
