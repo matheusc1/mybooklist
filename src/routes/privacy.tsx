@@ -81,6 +81,13 @@ function PrivacyPolicy() {
 		m.privacy_rights_item_revoke(),
 	]
 
+	const providers = [
+		{ name: 'Google/GitHub', desc: m.privacy_sharing_google_desc() },
+		{ name: 'Neon', desc: m.privacy_sharing_neon_desc() },
+		{ name: 'Render', desc: m.privacy_sharing_render_desc() },
+		{ name: 'Vercel', desc: m.privacy_sharing_vercel_desc() },
+	]
+
 	const isActive = (id: string) =>
 		activeSection === id
 			? 'text-accent2 border-l-accent2 bg-accent2/6'
@@ -255,26 +262,18 @@ function PrivacyPolicy() {
 								<p>{m.privacy_sharing_p2()}</p>
 
 								<ul className="flex flex-col gap-2 pl-1">
-									<li>
-										<div className="flex gap-2.5 items-center">
-											<div
-												aria-hidden="true"
-												className="h-px w-1.5 bg-accent2"
-											/>
-											<p className="font-medium text-text">Google/GitHub</p>
-											<p>— {m.privacy_sharing_google_desc()}</p>
-										</div>
-									</li>
-									<li>
-										<div className="flex gap-2.5 items-center">
-											<div
-												aria-hidden="true"
-												className="h-px w-1.5 bg-accent2"
-											/>
-											<p className="font-medium text-text">Neon</p>
-											<p>— {m.privacy_sharing_neon_desc()}</p>
-										</div>
-									</li>
+									{providers.map((provider) => (
+										<li key={provider.name}>
+											<div className="flex gap-2.5 items-center">
+												<div
+													aria-hidden="true"
+													className="h-px w-1.5 bg-accent2"
+												/>
+												<p className="font-medium text-text">{provider.name}</p>
+												<p>— {provider.desc}</p>
+											</div>
+										</li>
+									))}
 								</ul>
 
 								<p>{m.privacy_sharing_outro()}</p>

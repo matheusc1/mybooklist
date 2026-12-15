@@ -127,7 +127,7 @@ function Login() {
 					{m.login_title_prefix()} <br />
 					MyBookList
 				</h1>
-				<p className="text-sm/[1.6] text-muted mb-10">{m.login_subtitle()}</p>
+				<p className="text-sm/[1.6] text-muted mb-7">{m.login_subtitle()}</p>
 
 				<div className="space-y-3">
 					<a

@@ -250,7 +250,6 @@ function TermsOfService() {
 							</h2>
 							<div className="space-y-3 text-sm/[1.8] text-text/70">
 								<p>{m.terms_changes_p1()}</p>
-								<p>{m.terms_changes_p2()}</p>
 							</div>
 						</section>
 
@@ -259,7 +258,7 @@ function TermsOfService() {
 								{m.legal_section_label({ number: 8 })}
 							</p>
 							<h2 className="font-serif font-semibold text-xl tracking-[-0.01em] mb-4 pb-3 border-b border-border">
-								{m.terms_contact_title()}
+								{m.legal_contact()}
 							</h2>
 							<div className="space-y-3 text-sm/[1.8] text-text/70">
 								<p>
