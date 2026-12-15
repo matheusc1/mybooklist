@@ -40,7 +40,7 @@ function TermsOfService() {
 		termination: m.terms_nav_termination(),
 		liability: m.terms_nav_liability(),
 		changes: m.terms_nav_changes(),
-		contact: m.terms_nav_contact(),
+		contact: m.legal_contact(),
 	}
 
 	const items = sections.map((id, index) => ({
@@ -128,7 +128,7 @@ function TermsOfService() {
 							{m.legal_terms()}
 						</h1>
 						<p className="font-mono text-muted text-sm">
-							{m.terms_last_update()}
+							{m.legal_last_update()}
 						</p>
 					</div>
 

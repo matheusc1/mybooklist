@@ -3,38 +3,83 @@ import { LucideArrowLeft } from 'lucide-react'
 import { Logo } from '#/components/ui/logo'
 import { SITE_URL } from '#/constants/site-url'
 import { useScrollSpy } from '#/hooks/use-scroll-spy'
+import { m } from '#/paraglide/messages'
 import { scrollTo } from '#/utils/scroll-to'
 
 export const Route = createFileRoute('/privacy')({
 	head: () => ({
 		meta: [
-			{ title: 'Privacy Policy | MyBookList' },
-			{
-				name: 'description',
-				content: 'How MyBookList handles your data and your privacy.',
-			},
+			{ title: m.privacy_page_title() },
+			{ name: 'description', content: m.privacy_meta_description() },
 		],
 		links: [{ rel: 'canonical', href: `${SITE_URL}/privacy` }],
 	}),
 	component: PrivacyPolicy,
 })
 
-const items = [
-	{ id: 'collect', label: '1. What we collect' },
-	{ id: 'use', label: '2. How We Use It' },
-	{ id: 'storage', label: '3. Data Storage' },
-	{ id: 'sharing', label: '4. Sharing of Data' },
-	{ id: 'providers', label: '5. OAuth Providers' },
-	{ id: 'rights', label: '6. Your Rights' },
-	{ id: 'retention', label: '7. Data Retention' },
-	{ id: 'contact', label: '8. Contact' },
+const sections = [
+	'collect',
+	'use',
+	'storage',
+	'sharing',
+	'providers',
+	'rights',
+	'retention',
+	'contact',
 ]
-
-const sections = items.map((item) => item.id)
 
 function PrivacyPolicy() {
 	const router = useRouter()
 	const activeSection = useScrollSpy(sections)
+
+	const labels: Record<string, string> = {
+		collect: m.privacy_nav_collect(),
+		use: m.privacy_nav_use(),
+		storage: m.privacy_nav_storage(),
+		sharing: m.privacy_nav_sharing(),
+		providers: m.privacy_nav_providers(),
+		rights: m.privacy_nav_rights(),
+		retention: m.privacy_nav_retention(),
+		contact: m.legal_contact(),
+	}
+
+	const items = sections.map((id, index) => ({
+		id,
+		label: `${index + 1}. ${labels[id]}`,
+	}))
+
+	const collectItems = [
+		{
+			label: m.privacy_collect_name_label(),
+			text: m.privacy_collect_name_desc(),
+		},
+		{
+			label: m.privacy_collect_email_label(),
+			text: m.privacy_collect_email_desc(),
+		},
+		{
+			label: m.privacy_collect_photo_label(),
+			text: m.privacy_collect_photo_desc(),
+		},
+		{
+			label: m.privacy_collect_reading_label(),
+			text: m.privacy_collect_reading_desc(),
+		},
+	]
+
+	const useItems = [
+		m.privacy_use_item_auth(),
+		m.privacy_use_item_display(),
+		m.privacy_use_item_associate(),
+		m.privacy_use_item_manage(),
+	]
+
+	const rightsItems = [
+		m.privacy_rights_item_access(),
+		m.privacy_rights_item_edit(),
+		m.privacy_rights_item_delete(),
+		m.privacy_rights_item_revoke(),
+	]
 
 	const isActive = (id: string) =>
 		activeSection === id
@@ -53,7 +98,9 @@ function PrivacyPolicy() {
 						className="flex items-center justify-center gap-2 text-muted cursor-pointer hover:text-accent2 transition-colors"
 					>
 						<LucideArrowLeft className="size-4" />
-						<p className="font-mono text-xs tracking-wider">Back to app</p>
+						<p className="font-mono text-xs tracking-wider">
+							{m.legal_back_to_app()}
+						</p>
 					</button>
 				</nav>
 				<div aria-hidden="true" className="w-full h-px bg-border" />
@@ -61,9 +108,9 @@ function PrivacyPolicy() {
 
 			<div className="grid sm:grid-cols-[220px_1fr] max-w-240 mx-auto gap-10 md:gap-14 p-[56px_20px] md:p-[56px_40px] lg:p-14 pb-25 items-start">
 				<aside className="hidden sm:block sticky top-22 animate-fade-up [animation-delay:0.05s]">
-					<nav aria-label="On this page">
+					<nav aria-label={m.legal_on_this_page()}>
 						<p className="font-mono uppercase text-xs tracking-widest text-muted mb-3">
-							On this page
+							{m.legal_on_this_page()}
 						</p>
 						<ul className="flex flex-col gap-0.5 text-sm text-muted">
 							{items.map((item) => (
@@ -87,12 +134,12 @@ function PrivacyPolicy() {
 
 					<div className="text-xs/[1.7] text-muted font-mono">
 						<p>
-							Also read our <br />
+							{m.privacy_also_read()} <br />
 							<Link
 								to="/terms"
 								className="text-accent cursor-pointer hover:underline"
 							>
-								Terms of Service →
+								{m.legal_terms()} →
 							</Link>
 						</p>
 					</div>
@@ -101,184 +148,111 @@ function PrivacyPolicy() {
 				<main className="animate-fade-up [animation-delay:0.1s]">
 					<div className="space-y-2.5 mb-10">
 						<p className="text-xs uppercase font-mono text-accent2 tracking-widest">
-							Legal
+							{m.legal_eyebrow()}
 						</p>
 						<h1 className="font-serif font-bold text-4xl/[1.15] tracking-tight">
-							Privacy Policy
+							{m.legal_privacy()}
 						</h1>
 						<p className="font-mono text-muted text-sm">
-							Last update: December 2026
+							{m.legal_last_update()}
 						</p>
 					</div>
 
 					<div className="bg-surface border border-border border-l-3 border-l-accent2 rounded-xl p-5 text-sm/[1.7] text-text/75 mb-12">
-						Your privacy matters. MyBookList is a personal portfolio project —
-						we collect only what is strictly necessary to provide the service,
-						we never sell your data, and you can delete your account at any
-						time.
+						{m.privacy_intro()}
 					</div>
 
 					<div className="space-y-12">
 						<section id="collect" className="scroll-mt-25">
 							<p className="font-mono text-accent2 uppercase text-xs tracking-widest mb-2">
-								Section 1
+								{m.legal_section_label({ number: 1 })}
 							</p>
 							<h2 className="font-serif font-semibold text-xl tracking-[-0.01em] mb-4 pb-3 border-b border-border">
-								What We Collect
+								{m.privacy_collect_title()}
 							</h2>
 							<div className="space-y-3 text-sm/[1.8] text-text/70">
-								<p>
-									We collect only the minimum information required to provide
-									the service:
-								</p>
+								<p>{m.privacy_collect_intro()}</p>
 
 								<dl className="bg-surface2 p-4 border border-border rounded-xl flex flex-col gap-2.5">
-									<div className="flex gap-3 items-start">
-										<dt className="font-mono text-xs uppercase tracking-wider text-accent2 min-w-30 mt-0.5">
-											Name
-										</dt>
-										<dd className="text-text/70 text-sm/[1.6]">
-											Your display name, provided by your OAuth provider (Google
-											or GitHub).
-										</dd>
-									</div>
-
-									<div className="flex gap-3 items-start">
-										<dt className="font-mono text-xs uppercase tracking-wider text-accent2 min-w-30 mt-0.5">
-											Email
-										</dt>
-										<dd className="text-text/70 text-sm/[1.6]">
-											Your email address, used solely to identify your account.
-										</dd>
-									</div>
-
-									<div className="flex gap-3 items-start">
-										<dt className="font-mono text-xs uppercase tracking-wider text-accent2 min-w-30 mt-0.5">
-											Profile photo
-										</dt>
-										<dd className="text-text/70 text-sm/[1.6]">
-											Your avatar URL from your OAuth provider, displayed in the
-											app interface.
-										</dd>
-									</div>
-
-									<div className="flex gap-3 items-start">
-										<dt className="font-mono text-xs uppercase tracking-wider text-accent2 min-w-30 mt-0.5">
-											READING DATA
-										</dt>
-										<dd className="text-text/70 text-sm/[1.6]">
-											Books, sessions, goals, and progress that you manually add
-											to the app.
-										</dd>
-									</div>
+									{collectItems.map((item) => (
+										<div key={item.label} className="flex gap-3 items-start">
+											<dt className="font-mono text-xs uppercase tracking-wider text-accent2 min-w-30 mt-0.5">
+												{item.label}
+											</dt>
+											<dd className="text-text/70 text-sm/[1.6]">
+												{item.text}
+											</dd>
+										</div>
+									))}
 								</dl>
 
-								<p>
-									We do not collect browsing data, device fingerprints, or any
-									information beyond what you explicitly provide.
-								</p>
+								<p>{m.privacy_collect_outro()}</p>
 							</div>
 						</section>
 
 						<section id="use" className="scroll-mt-25">
 							<p className="font-mono text-accent2 uppercase text-xs tracking-widest mb-2">
-								Section 2
+								{m.legal_section_label({ number: 2 })}
 							</p>
 							<h2 className="font-serif font-semibold text-xl tracking-[-0.01em] mb-4 pb-3 border-b border-border">
-								How We Use It
+								{m.privacy_use_title()}
 							</h2>
 							<div className="space-y-3 text-sm/[1.8] text-text/70">
-								<p>The information we collect is used exclusively to:</p>
+								<p>{m.privacy_use_intro()}</p>
 
 								<ul className="flex flex-col gap-2 pl-1">
-									<li>
-										<div className="flex gap-2.5 items-center">
-											<div
-												aria-hidden="true"
-												className="h-px w-1.5 bg-accent2"
-											/>
-											<p>Authenticate you and maintain your session</p>
-										</div>
-									</li>
-									<li>
-										<div className="flex gap-2.5 items-center">
-											<div
-												aria-hidden="true"
-												className="h-px w-1.5 bg-accent2"
-											/>
-											<p>
-												Display your reading library, sessions, and statistics
-											</p>
-										</div>
-									</li>
-									<li>
-										<div className="flex gap-2.5 items-center">
-											<div
-												aria-hidden="true"
-												className="h-px w-1.5 bg-accent2"
-											/>
-											<p>Associate your reading data with your account</p>
-										</div>
-									</li>
-									<li>
-										<div className="flex gap-2.5 items-center">
-											<div
-												aria-hidden="true"
-												className="h-px w-1.5 bg-accent2"
-											/>
-											<p>Allow you to manage and delete your own data</p>
-										</div>
-									</li>
+									{useItems.map((text) => (
+										<li key={text}>
+											<div className="flex gap-2.5 items-center">
+												<div
+													aria-hidden="true"
+													className="h-px w-1.5 bg-accent2"
+												/>
+												<p>{text}</p>
+											</div>
+										</li>
+									))}
 								</ul>
 
 								<p>
-									We do <strong className="font-medium text-text">not</strong>{' '}
-									use your data for advertising, profiling, or any purpose
-									beyond providing the service described above.
+									{m.privacy_use_outro_before()}{' '}
+									<strong className="font-medium text-text">
+										{m.privacy_use_outro_highlight()}
+									</strong>{' '}
+									{m.privacy_use_outro_after()}
 								</p>
 							</div>
 						</section>
 
 						<section id="storage" className="scroll-mt-25">
 							<p className="font-mono text-accent2 uppercase text-xs tracking-widest mb-2">
-								Section 3
+								{m.legal_section_label({ number: 3 })}
 							</p>
 							<h2 className="font-serif font-semibold text-xl tracking-[-0.01em] mb-4 pb-3 border-b border-border">
-								Data Storage
+								{m.privacy_storage_title()}
 							</h2>
 							<div className="space-y-3 text-sm/[1.8] text-text/70">
 								<p>
-									Your data is stored in a{' '}
+									{m.privacy_storage_p1_before()}{' '}
 									<strong className="font-medium text-text">
-										PostgreSQL database
+										{m.privacy_storage_p1_highlight()}
 									</strong>{' '}
-									hosted on Neon. Data is stored securely and is only accessible
-									through authenticated requests made by your account.
+									{m.privacy_storage_p1_after()}
 								</p>
-								<p>
-									We do not store your OAuth credentials or passwords —
-									authentication is handled entirely by Google and GitHub
-									through the OAuth 2.0 protocol.
-								</p>
+								<p>{m.privacy_storage_p2()}</p>
 							</div>
 						</section>
 
 						<section id="sharing" className="scroll-mt-25">
 							<p className="font-mono text-accent2 uppercase text-xs tracking-widest mb-2">
-								Section 4
+								{m.legal_section_label({ number: 4 })}
 							</p>
 							<h2 className="font-serif font-semibold text-xl tracking-[-0.01em] mb-4 pb-3 border-b border-border">
-								Sharing of Data
+								{m.privacy_sharing_title()}
 							</h2>
 							<div className="space-y-3 text-sm/[1.8] text-text/70">
-								<p>
-									We do not sell, rent, or share your personal data with third
-									parties. Period.
-								</p>
-								<p>
-									The only external services that handle any part of your data
-									are:
-								</p>
+								<p>{m.privacy_sharing_p1()}</p>
+								<p>{m.privacy_sharing_p2()}</p>
 
 								<ul className="flex flex-col gap-2 pl-1">
 									<li>
@@ -288,7 +262,7 @@ function PrivacyPolicy() {
 												className="h-px w-1.5 bg-accent2"
 											/>
 											<p className="font-medium text-text">Google/GitHub</p>
-											<p>— for authentication only, via OAuth 2.0</p>
+											<p>— {m.privacy_sharing_google_desc()}</p>
 										</div>
 									</li>
 									<li>
@@ -298,109 +272,62 @@ function PrivacyPolicy() {
 												className="h-px w-1.5 bg-accent2"
 											/>
 											<p className="font-medium text-text">Neon</p>
-											<p>— for database hosting</p>
+											<p>— {m.privacy_sharing_neon_desc()}</p>
 										</div>
 									</li>
 								</ul>
 
-								<p>
-									These services have their own privacy policies and are used
-									solely to enable the core functionality of MyBookList.
-								</p>
+								<p>{m.privacy_sharing_outro()}</p>
 							</div>
 						</section>
 
 						<section id="providers" className="scroll-mt-25">
 							<p className="font-mono text-accent2 uppercase text-xs tracking-widest mb-2">
-								Section 5
+								{m.legal_section_label({ number: 5 })}
 							</p>
 							<h2 className="font-serif font-semibold text-xl tracking-[-0.01em] mb-4 pb-3 border-b border-border">
-								OAuth Providers
+								{m.privacy_providers_title()}
 							</h2>
 							<div className="space-y-3 text-sm/[1.8] text-text/70">
 								<p>
-									MyBookList uses{' '}
+									{m.privacy_providers_p1_before()}{' '}
 									<strong className="font-medium text-text">
-										Google and GitHub
+										{m.privacy_providers_p1_highlight()}
 									</strong>{' '}
-									for sign-in via OAuth 2.0. When you authenticate, we receive a
-									limited set of profile information (name, email, and avatar)
-									from your chosen provider.
+									{m.privacy_providers_p1_after()}
 								</p>
-								<p>
-									We request only the minimum scopes necessary. We do not access
-									your Google Drive, Gmail, GitHub repositories, or any other
-									data beyond basic profile information.
-								</p>
-								<p>
-									You can revoke MyBookList's access at any time through your
-									Google or GitHub account settings. Deleting your MyBookList
-									account does not revoke it automatically.
-								</p>
+								<p>{m.privacy_providers_p2()}</p>
+								<p>{m.privacy_providers_p3()}</p>
 							</div>
 						</section>
 
 						<section id="rights" className="scroll-mt-25">
 							<p className="font-mono text-accent2 uppercase text-xs tracking-widest mb-2">
-								Section 6
+								{m.legal_section_label({ number: 6 })}
 							</p>
 							<h2 className="font-serif font-semibold text-xl tracking-[-0.01em] mb-4 pb-3 border-b border-border">
-								Your Rights
+								{m.privacy_rights_title()}
 							</h2>
 							<div className="space-y-3 text-sm/[1.8] text-text/70">
-								<p>
-									You have full control over your data. At any time, you may:
-								</p>
+								<p>{m.privacy_rights_intro()}</p>
 
 								<ul className="flex flex-col gap-2 pl-1">
-									<li>
-										<div className="flex gap-2.5 items-center">
-											<div
-												aria-hidden="true"
-												className="h-px w-1.5 bg-accent2"
-											/>
-											<p>Access all data associated with your account</p>
-										</div>
-									</li>
-									<li>
-										<div className="flex gap-2.5 items-center">
-											<div
-												aria-hidden="true"
-												className="h-px w-1.5 bg-accent2"
-											/>
-											<p>Edit or delete any reading entry, session, or goal</p>
-										</div>
-									</li>
-									<li>
-										<div className="flex gap-2.5 items-center">
-											<div
-												aria-hidden="true"
-												className="h-px w-1.5 bg-accent2"
-											/>
-											<p>Delete your account and all associated data</p>
-										</div>
-									</li>
-									<li>
-										<div className="flex gap-2.5 items-center">
-											<div
-												aria-hidden="true"
-												className="h-px w-1.5 bg-accent2"
-											/>
-											<p>
-												Revoke OAuth access through your provider's settings
-											</p>
-										</div>
-									</li>
+									{rightsItems.map((text) => (
+										<li key={text}>
+											<div className="flex gap-2.5 items-center">
+												<div
+													aria-hidden="true"
+													className="h-px w-1.5 bg-accent2"
+												/>
+												<p>{text}</p>
+											</div>
+										</li>
+									))}
 								</ul>
 
+								<p>{m.privacy_rights_self_delete()}</p>
 								<p>
-									You can delete your account yourself from the Profile page:
-									open the user menu, choose "View profile" and then "Delete
-									account". Deletion is immediate and permanent.
-								</p>
-								<p>
-									If you cannot sign in, you can ask us to delete your account
-									by emailing{' '}
+									{m.privacy_rights_email_before()}{' '}
 									<a
 										href="mailto:cardoso.matheusbs@gmail.com"
 										className="text-text hover:text-accent2 transition-colors"
@@ -409,46 +336,34 @@ function PrivacyPolicy() {
 											cardoso.matheusbs@gmail.com
 										</strong>
 									</a>{' '}
-									from the address linked to the account. We will process your
-									request within 7 days.
+									{m.privacy_rights_email_after()}
 								</p>
 							</div>
 						</section>
 
 						<section id="retention" className="scroll-mt-25">
 							<p className="font-mono text-accent2 uppercase text-xs tracking-widest mb-2">
-								Section 7
+								{m.legal_section_label({ number: 7 })}
 							</p>
 							<h2 className="font-serif font-semibold text-xl tracking-[-0.01em] mb-4 pb-3 border-b border-border">
-								Data Retention
+								{m.privacy_retention_title()}
 							</h2>
 							<div className="space-y-3 text-sm/[1.8] text-text/70">
-								<p>
-									We retain your data for as long as your account is active.
-									When your account is deleted, either by you or at your request
-									by email, all your personal data and reading records are
-									permanently removed from our database.
-								</p>
-								<p>
-									Our database host keeps a short-lived internal change history
-									that expires automatically, within a few hours to a day
-									depending on the plan. We do not use it to restore deleted
-									accounts, and we keep no other backups of your data.
-								</p>
+								<p>{m.privacy_retention_p1()}</p>
+								<p>{m.privacy_retention_p2()}</p>
 							</div>
 						</section>
 
 						<section id="contact" className="scroll-mt-25">
 							<p className="font-mono text-accent2 uppercase text-xs tracking-widest mb-2">
-								Section 8
+								{m.legal_section_label({ number: 8 })}
 							</p>
 							<h2 className="font-serif font-semibold text-xl tracking-[-0.01em] mb-4 pb-3 border-b border-border">
-								Contact
+								{m.legal_contact()}
 							</h2>
 							<div className="space-y-3 text-sm/[1.8] text-text/70">
 								<p>
-									If you have any questions or concerns about this Privacy
-									Policy or how your data is handled, please reach out at{' '}
+									{m.privacy_contact_before()}{' '}
 									<a
 										href="mailto:cardoso.matheusbs@gmail.com"
 										className="text-text hover:text-accent2 transition-colors"
@@ -457,7 +372,7 @@ function PrivacyPolicy() {
 											cardoso.matheusbs@gmail.com
 										</strong>
 									</a>
-									. We will respond as soon as possible.
+									. {m.privacy_contact_after()}
 								</p>
 							</div>
 						</section>
@@ -467,7 +382,7 @@ function PrivacyPolicy() {
 						<p className="font-mono text-xs text-muted">
 							MyBookList ·{' '}
 							<Link to="/terms" className="text-accent hover:underline">
-								Terms of Service
+								{m.legal_terms()}
 							</Link>{' '}
 							· &copy; 2026
 						</p>
@@ -477,7 +392,7 @@ function PrivacyPolicy() {
 							onClick={() => router.history.back()}
 							className="px-4 py-2 bg-surface border border-border rounded-lg text-xs text-accent2 cursor-pointer hover:text-text hover:border-white/20 hover:underline"
 						>
-							← Back to app
+							← {m.legal_back_to_app()}
 						</button>
 					</footer>
 				</main>
