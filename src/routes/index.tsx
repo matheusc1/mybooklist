@@ -14,27 +14,15 @@ import { SITE_URL } from '#/constants/site-url'
 import { useMe } from '#/hooks/use-auth'
 import { useReveal } from '#/hooks/use-reveal'
 import { getGithubLoginUrl, getGoogleLoginUrl } from '#/http/auth'
+import { m } from '#/paraglide/messages'
 
 export const Route = createFileRoute('/')({
 	head: () => ({
-		meta: [
-			{ title: 'MyBookList: track your books, reading sessions and goals' },
-		],
+		meta: [{ title: m.landing_page_title() }],
 		links: [{ rel: 'canonical', href: `${SITE_URL}/` }],
 	}),
 	component: LandingPage,
 })
-
-const books = [
-	{
-		title: 'As I Lay Dying',
-		sub: 'Reading · Oct 10',
-	},
-	{
-		title: 'Lord of the Flies',
-		sub: 'Finished · Oct 8',
-	},
-]
 
 const finishedBooks = [
 	{
@@ -57,51 +45,6 @@ const finishedBooks = [
 	},
 ]
 
-const metrics = [
-	{ val: '148', color: 'text-accent', desc: 'Pages' },
-	{ val: '2h 02m', color: 'text-accent2', desc: 'Time' },
-	{ val: '7', color: 'text-text', desc: 'Days' },
-]
-
-const features = [
-	{
-		icon: LucideLibrary,
-		title: 'Your complete library',
-		desc: 'Organize every book by status, with covers, ratings and notes. Reading, finished, paused, dropped or on your wishlist, all one click away.',
-		tag: 'My Books',
-	},
-	{
-		icon: LucideTimer,
-		title: 'Session tracking',
-		desc: 'Log reading sessions with page ranges. See exactly how many pages and hours you read each week, day by day.',
-		tag: 'Activity',
-	},
-	{
-		icon: LucideChartLine,
-		title: 'Weekly statistics',
-		desc: 'Charts, streaks and reading time estimates based on your actual pace, not a generic average.',
-		tag: 'Dashboard',
-	},
-	{
-		icon: LucideTarget,
-		title: 'Goals and yearly overview',
-		desc: 'Set a yearly book goal, then look back at the whole year: books finished by month, pages read and time spent reading.',
-		tag: 'Yearly',
-	},
-	{
-		icon: LucideLock,
-		title: 'Private by design',
-		desc: 'No passwords to remember. Sign in with Google or GitHub, keep your data to yourself and delete your account whenever you want.',
-		tag: 'Privacy',
-	},
-	{
-		icon: LucideCompass,
-		title: 'Personal pace calibration',
-		desc: "Take a short reading test and we'll calibrate your reading speed, so every time estimate reflects you.",
-		tag: 'Reading Speed',
-	},
-]
-
 function LandingPage() {
 	const { data: user } = useMe({ meta: { suppressErrorToast: true } })
 	const isAuthenticated = !!user
@@ -116,24 +59,24 @@ function LandingPage() {
 							href="#preview"
 							className="uppercase py-1.5 px-3 rounded-md hover:text-text hover:bg-surface2 cursor-pointer"
 						>
-							Preview
+							{m.landing_nav_preview()}
 						</a>
 
 						<a
 							href="#features"
 							className="uppercase py-1.5 px-3 rounded-md hover:text-text hover:bg-surface2 cursor-pointer"
 						>
-							Features
+							{m.landing_features()}
 						</a>
 					</div>
 					{isAuthenticated ? (
 						<Link to="/home" className={button({ size: 'sm' })}>
-							Go to app
+							{m.landing_nav_go_to_app()}
 							<LucideArrowRight className="size-4 hidden sm:block" />
 						</Link>
 					) : (
 						<Link to="/login" className={button({ size: 'sm' })}>
-							Get Started
+							{m.landing_nav_get_started()}
 							<LucideArrowRight className="size-4 hidden sm:block" />
 						</Link>
 					)}
@@ -204,18 +147,23 @@ function HeroSection({ isAuthenticated }: { isAuthenticated: boolean }) {
 			<div className="relative z-10 max-w-4xl w-full flex flex-col items-start animate-fade-up [animation-delay:0.05s]">
 				<div className="inline-flex items-center gap-2 text-accent font-mono text-xxs uppercase tracking-[0.14em] bg-accent/8 border border-accent/20 px-3 py-1.5 rounded-full mb-7 animate-fade-up [animation-delay:0.1s]">
 					<div aria-hidden="true" className="size-1.5 rounded-full bg-accent" />
-					Personal reading tracker
+					{m.landing_hero_eyebrow()}
 				</div>
 
 				<h1 className="font-serif text-[clamp(2.5rem,6vw,4.5rem)]/[1.1] font-bold tracking-tight mb-6 animate-fade-up [animation-delay:0.18s]">
-					Every book you've read.
-					<br />
-					Every page that <em className="italic text-accent">changed you.</em>
+					<span className="block sm:whitespace-nowrap">
+						{m.landing_hero_title_line1()}
+					</span>
+					<span className="block sm:whitespace-nowrap">
+						{m.landing_hero_title_line2_before()}{' '}
+						<em className="italic text-accent">
+							{m.landing_hero_title_line2_highlight()}
+						</em>
+					</span>
 				</h1>
 
 				<p className="text-muted text-sm lg:text-base leading-[1.75] max-w-130 mb-10 animate-fade-up [animation-delay:0.26s]">
-					MyBookList is a book and reading tracker. Add your books, log reading
-					sessions, set yearly goals and see how much you actually read.
+					{m.landing_hero_description()}
 				</p>
 
 				<div className="flex w-full items-center gap-3 flex-wrap animate-fade-up [animation-delay:0.34s]">
@@ -224,7 +172,7 @@ function HeroSection({ isAuthenticated }: { isAuthenticated: boolean }) {
 							to="/home"
 							className={button({ size: 'lg', className: 'w-full sm:w-auto' })}
 						>
-							Continue reading
+							{m.landing_hero_cta_continue()}
 							<LucideArrowRight className="size-4" />
 						</Link>
 					) : (
@@ -232,7 +180,7 @@ function HeroSection({ isAuthenticated }: { isAuthenticated: boolean }) {
 							to="/login"
 							className={button({ size: 'lg', className: 'w-full sm:w-auto' })}
 						>
-							Start for free
+							{m.landing_hero_cta_start()}
 							<LucideArrowRight className="size-4" />
 						</Link>
 					)}
@@ -245,14 +193,14 @@ function HeroSection({ isAuthenticated }: { isAuthenticated: boolean }) {
 							className: 'w-full sm:w-auto',
 						})}
 					>
-						See how it works
+						{m.landing_hero_cta_how()}
 					</a>
 				</div>
 
 				<p className="mt-4 font-mono text-xs text-muted/50 tracking-wider animate-fade-up [animation-delay:0.4s]">
 					{isAuthenticated
-						? 'Welcome back · Your library is waiting'
-						: 'Free · No password · Sign in with Google or GitHub'}
+						? m.landing_hero_note_returning()
+						: m.landing_hero_note_new()}
 				</p>
 			</div>
 
@@ -270,6 +218,40 @@ function PreviewSection() {
 	const headerRef = useReveal()
 	const windowRef = useReveal()
 
+	const books = [
+		{
+			id: 'as-i-lay-dying',
+			title: 'As I Lay Dying',
+			sub: m.landing_preview_activity_reading(),
+		},
+		{
+			id: 'lord-of-the-flies',
+			title: 'Lord of the Flies',
+			sub: m.landing_preview_activity_finished(),
+		},
+	]
+
+	const metrics = [
+		{
+			id: 'pages',
+			val: '148',
+			color: 'text-accent',
+			desc: m.landing_preview_metric_pages(),
+		},
+		{
+			id: 'time',
+			val: '2h 02m',
+			color: 'text-accent2',
+			desc: m.landing_preview_metric_time(),
+		},
+		{
+			id: 'days',
+			val: '7',
+			color: 'text-text',
+			desc: m.landing_preview_metric_days(),
+		},
+	]
+
 	return (
 		<section
 			id="preview"
@@ -281,10 +263,13 @@ function PreviewSection() {
 			/>
 			<div ref={headerRef} className="reveal text-center mb-15 space-y-3">
 				<p className="font-mono text-xs uppercase tracking-[0.14em] text-accent">
-					The app
+					{m.landing_preview_eyebrow()}
 				</p>
 				<h2 className="font-serif font-bold text-2xl sm:text-3xl lg:text-4xl leading-[1.2] tracking-tight">
-					Everything in one <em className="italic text-accent">clean view</em>
+					{m.landing_preview_title_before()}{' '}
+					<em className="italic text-accent">
+						{m.landing_preview_title_highlight()}
+					</em>
 				</h2>
 			</div>
 
@@ -310,17 +295,17 @@ function PreviewSection() {
 				<div className="grid md:grid-cols-[220px_1fr_200px] lg:grid-cols-[260px_1fr_240px] md:h-95 md:divide-x divide-border">
 					<div className="py-5 px-4 overflow-hidden">
 						<p className="font-mono text-[10px] uppercase tracking-widest text-muted mb-3">
-							Bookshelf
+							{m.landing_preview_bookshelf()}
 						</p>
 
 						<div className="relative bg-surface2 border border-border rounded-lg p-3 mb-4 overflow-hidden before:absolute before:top-0 before:left-0 before:right-0 before:h-[1.5px] before:bg-gradient-progress">
 							<p className="font-mono text-[0.6rem] uppercase tracking-widest text-accent mb-2">
-								Currently Reading
+								{m.landing_preview_currently_reading()}
 							</p>
 							<div className="flex gap-2 items-start">
 								<img
 									src="/covers/hamlet.webp"
-									alt="Hamlet book cover"
+									alt={m.landing_cover_alt({ title: 'Hamlet' })}
 									className="w-10 h-15 object-cover rounded-sm"
 									loading="lazy"
 								/>
@@ -332,7 +317,9 @@ function PreviewSection() {
 										William Shakespeare
 									</p>
 									<div className="flex justify-between text-[0.6rem] text-muted mb-1">
-										<span>Page 179 of 330</span>
+										<span>
+											{m.landing_preview_page_of({ current: 179, total: 330 })}
+										</span>
 										<span className="text-accent font-mono">54%</span>
 									</div>
 									<div className="h-0.5 bg-surface3 rounded-full overflow-hidden">
@@ -343,12 +330,12 @@ function PreviewSection() {
 						</div>
 
 						<p className="font-mono text-[0.6rem] uppercase tracking-widest text-muted mb-1">
-							Recent Activity
+							{m.landing_preview_recent_activity()}
 						</p>
 
 						{books.map((book) => (
 							<div
-								key={book.title}
+								key={book.id}
 								className="flex gap-2 py-2 border-b border-border last:border-none"
 							>
 								<img
@@ -368,13 +355,13 @@ function PreviewSection() {
 
 					<div className="py-5 px-4 overflow-hidden">
 						<p className="font-mono text-[0.6rem] uppercase tracking-widest text-muted mb-3">
-							Weekly Stats
+							{m.landing_preview_weekly_stats()}
 						</p>
 
 						<div className="grid grid-cols-3 md:grid-cols-2 lg:grid-cols-3 gap-2 lg:gap-3 mb-4 [&>*:last-child]:md:col-span-2 [&>*:last-child]:lg:col-span-1">
 							{metrics.map((metric) => (
 								<div
-									key={metric.desc}
+									key={metric.id}
 									className="bg-surface2 border border-border rounded-lg p-2.5"
 								>
 									<p
@@ -391,7 +378,7 @@ function PreviewSection() {
 
 						<div className="bg-surface2 border border-border rounded-lg p-3">
 							<p className="font-mono text-[0.6rem] text-muted uppercase tracking-widest mb-2.5">
-								Pages per day
+								{m.landing_preview_pages_per_day()}
 							</p>
 							<div className="flex items-end gap-1.5 h-12.5">
 								{[38, 90, 55, 28, 62, 42, 35].map((h, i) => (
@@ -408,7 +395,7 @@ function PreviewSection() {
 
 					<div className="py-5 px-4 overflow-hidden">
 						<p className="font-mono text-[0.6rem] uppercase tracking-widest text-muted mb-0.5">
-							Finished
+							{m.landing_preview_finished()}
 						</p>
 
 						{finishedBooks.map((book) => (
@@ -418,7 +405,7 @@ function PreviewSection() {
 							>
 								<img
 									src={book.bookCover}
-									alt={`${book.title} book cover`}
+									alt={m.landing_cover_alt({ title: book.title })}
 									className="w-9 h-13.5 rounded-sm object-cover"
 									loading="lazy"
 								/>
@@ -445,6 +432,51 @@ function FeaturesSection() {
 	const headerRef = useReveal()
 	const gridRef = useReveal()
 
+	const features = [
+		{
+			id: 'library',
+			icon: LucideLibrary,
+			title: m.landing_feature_library_title(),
+			desc: m.landing_feature_library_desc(),
+			tag: m.nav_books(),
+		},
+		{
+			id: 'sessions',
+			icon: LucideTimer,
+			title: m.landing_feature_sessions_title(),
+			desc: m.landing_feature_sessions_desc(),
+			tag: m.nav_activity(),
+		},
+		{
+			id: 'stats',
+			icon: LucideChartLine,
+			title: m.landing_feature_stats_title(),
+			desc: m.landing_feature_stats_desc(),
+			tag: m.landing_feature_tag_dashboard(),
+		},
+		{
+			id: 'goals',
+			icon: LucideTarget,
+			title: m.landing_feature_goals_title(),
+			desc: m.landing_feature_goals_desc(),
+			tag: m.landing_feature_tag_yearly(),
+		},
+		{
+			id: 'privacy',
+			icon: LucideLock,
+			title: m.landing_feature_privacy_title(),
+			desc: m.landing_feature_privacy_desc(),
+			tag: m.landing_feature_tag_privacy(),
+		},
+		{
+			id: 'pace',
+			icon: LucideCompass,
+			title: m.landing_feature_pace_title(),
+			desc: m.landing_feature_pace_desc(),
+			tag: m.landing_feature_tag_reading_speed(),
+		},
+	]
+
 	return (
 		<section
 			id="features"
@@ -457,11 +489,13 @@ function FeaturesSection() {
 
 			<div ref={headerRef} className="reveal text-center mb-15 space-y-3">
 				<p className="font-mono text-xs uppercase tracking-[0.14em] text-accent">
-					Features
+					{m.landing_features()}
 				</p>
 				<h2 className="font-serif font-bold text-2xl sm:text-3xl lg:text-4xl leading-[1.2] tracking-tight">
-					Built around{' '}
-					<em className="italic text-accent">how readers actually read</em>
+					{m.landing_features_title_before()}{' '}
+					<em className="italic text-accent">
+						{m.landing_features_title_highlight()}
+					</em>
 				</h2>
 			</div>
 
@@ -473,7 +507,7 @@ function FeaturesSection() {
 					const Icon = feature.icon
 					return (
 						<div
-							key={feature.tag}
+							key={feature.id}
 							className="bg-bg p-8 transition-colors duration-200 hover:bg-surface group"
 						>
 							<div className="size-9 rounded-lg bg-accent/10 border border-accent/15 flex items-center justify-center mb-4 transition-colors group-hover:bg-accent/15">
@@ -517,9 +551,11 @@ function QuoteSection() {
 					ref={quoteTextRef}
 					className="reveal max-w-2xl mx-auto font-serif italic text-xl lg:text-2xl leading-[1.6] text-text/75 mb-6"
 				>
-					A reader lives a{' '}
-					<em className="font-normal not-italic text-accent">thousand lives</em>{' '}
-					before he dies. The man who never reads lives only one.
+					{m.quote_reader_before()}{' '}
+					<em className="font-normal not-italic text-accent">
+						{m.quote_reader_highlight()}
+					</em>{' '}
+					{m.quote_reader_after()}
 				</p>
 				<footer
 					ref={quoteAuthorRef}
@@ -552,7 +588,9 @@ function CtaSection({ isAuthenticated }: { isAuthenticated: boolean }) {
 				ref={eyebrowRef}
 				className="reveal font-mono text-xs uppercase tracking-[0.14em] text-accent mb-4"
 			>
-				{isAuthenticated ? 'Welcome back' : 'Start today'}
+				{isAuthenticated
+					? m.landing_cta_eyebrow_returning()
+					: m.landing_cta_eyebrow_new()}
 			</p>
 			<h2
 				ref={titleRef}
@@ -560,15 +598,19 @@ function CtaSection({ isAuthenticated }: { isAuthenticated: boolean }) {
 			>
 				{isAuthenticated ? (
 					<>
-						Pick up right
+						{m.landing_cta_title_returning_line1()}
 						<br />
-						<em className="italic text-accent">where you left off.</em>
+						<em className="italic text-accent">
+							{m.landing_cta_title_returning_highlight()}
+						</em>
 					</>
 				) : (
 					<>
-						Your reading life,
+						{m.landing_cta_title_new_line1()}
 						<br />
-						<em className="italic text-accent">finally tracked.</em>
+						<em className="italic text-accent">
+							{m.landing_cta_title_new_highlight()}
+						</em>
 					</>
 				)}
 			</h2>
@@ -577,8 +619,8 @@ function CtaSection({ isAuthenticated }: { isAuthenticated: boolean }) {
 				className="reveal text-sm/[1.7] text-muted max-w-105 mb-10"
 			>
 				{isAuthenticated
-					? 'Your books, sessions, and stats are right where you left them.'
-					: 'Add your first book, log a reading session, and watch your week take shape. It takes less than a minute to get started.'}
+					? m.landing_cta_text_returning()
+					: m.landing_cta_text_new()}
 			</p>
 
 			<div
@@ -590,7 +632,7 @@ function CtaSection({ isAuthenticated }: { isAuthenticated: boolean }) {
 						to="/home"
 						className={button({ size: 'lg', className: 'w-full sm:w-auto' })}
 					>
-						Go to your dashboard
+						{m.landing_cta_go_to_dashboard()}
 						<LucideArrowRight className="size-4" />
 					</Link>
 				) : (
@@ -600,7 +642,7 @@ function CtaSection({ isAuthenticated }: { isAuthenticated: boolean }) {
 							rel="nofollow"
 							className={button({ size: 'lg', className: 'w-full sm:w-auto' })}
 						>
-							Sign in with Google
+							{m.landing_sign_in_with({ provider: 'Google' })}
 							<LucideArrowRight className="size-4" />
 						</a>
 
@@ -613,7 +655,7 @@ function CtaSection({ isAuthenticated }: { isAuthenticated: boolean }) {
 								className: 'w-full sm:w-auto',
 							})}
 						>
-							Sign in with GitHub
+							{m.landing_sign_in_with({ provider: 'GitHub' })}
 						</a>
 					</>
 				)}
@@ -624,7 +666,7 @@ function CtaSection({ isAuthenticated }: { isAuthenticated: boolean }) {
 					ref={noteRef}
 					className="reveal mt-3.5 text-xxs text-muted/50 font-mono tracking-wider"
 				>
-					Free to use · No password · Your data stays private
+					{m.landing_cta_note()}
 				</p>
 			)}
 		</section>
@@ -646,10 +688,10 @@ function FooterSection() {
 
 			<div className="flex gap-6 font-mono text-xs text-muted uppercase tracking-wider transition-colors">
 				<Link to="/terms" className="hover:text-accent">
-					Terms of Service
+					{m.legal_terms()}
 				</Link>
 				<Link to="/privacy" className="hover:text-accent2">
-					Privacy Policy
+					{m.legal_privacy()}
 				</Link>
 			</div>
 
